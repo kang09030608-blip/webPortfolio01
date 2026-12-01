@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOONGDDONG — Graphic & Brand Design Archive</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Space Mono, Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F8F7F4',
+            paper: '#FFFFFF',
+            ink: '#141414',
+            muted: '#66645E',
+            line: '#E2E0D8',
+            vermilion: '#FF4D00',
+            cobalt: '#1D4ED8'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #141414;
+      font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial grain overlay */
+    .grain-bg {
+      background-image: radial-gradient(rgba(20, 20, 20, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8C5BC;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #141414;
+    }
+
+    /* Card hover motion */
+    .work-card .artwork-wrapper {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-card:hover .artwork-wrapper {
+      transform: scale(1.035);
+    }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Marquee subtle ticker */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-vermilion selection:text-white">
+
+  <!-- Sticky Minimal Header -->
+  <header class="sticky top-0 z-40 bg-bone/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="w-3 h-3 rounded-full bg-vermilion inline-block transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-extrabold tracking-tight text-lg sm:text-xl text-ink">JOONGDDONG</span>
+        <span class="hidden md:inline-block font-mono text-[11px] uppercase tracking-widest text-muted border border-line px-2 py-0.5 rounded-full">Archive ’26</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#works" class="text-ink/80 hover:text-vermilion transition-colors">Works</a>
+        <a href="#about" class="text-ink/80 hover:text-vermilion transition-colors">About & Awards</a>
+        <a href="#contact" class="text-ink/80 hover:text-vermilion transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="inline-flex items-center gap-2 bg-ink text-bone hover:bg-vermilion text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm">
+          <span>Project Inquiry</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+        <button id="mobileMenuBtn" aria-label="Open menu" class="md:hidden p-2.5 rounded-full border border-line text-ink hover:bg-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="hidden md:hidden bg-bone border-b border-line px-5 py-4 space-y-3">
+      <a href="#works" class="block py-2 text-base font-semibold text-ink hover:text-vermilion mobile-nav-link">Works (06)</a>
+      <a href="#about" class="block py-2 text-base font-semibold text-ink hover:text-vermilion mobile-nav-link">About & Capabilities</a>
+      <a href="#contact" class="block py-2 text-base font-semibold text-ink hover:text-vermilion mobile-nav-link">Client Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative grain-bg border-b border-line overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+        <!-- Main Headline -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-line shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-vermilion animate-pulse"></span>
+            <span class="font-mono text-xs tracking-wide text-ink font-medium">AVAILABLE FOR BRANDING & GRAPHIC COMMISSIONS</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.06] text-ink">
+            Visual Storytelling &amp; <br class="hidden sm:inline" />
+            <span class="italic font-bold text-vermilion">Brand Identity</span> <br class="hidden sm:inline" />
+            by JOONGDDONG.
+          </h1>
+
+          <p class="text-base sm:text-xl text-muted max-w-2xl leading-relaxed font-normal">
+            날카로운 컨셉과 위트 있는 시각 언어로 브랜드의 본질을 각인시킵니다. 
+            공모전 수상작부터 브랜드 아이덴티티(BI), 캠페인 포스터, 캐릭터 아트워크까지 <strong class="text-ink font-semibold">중똥(JOONGDDONG)</strong>의 그래픽 아카이브입니다.
+          </p>
+        </div>
+
+        <!-- Editorial Meta Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-white border border-line rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xs">
+            <div class="flex items-center justify-between border-b border-line pb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">Discipline Focus</span>
+              <span class="font-mono text-xs font-bold text-vermilion">SEOUL, KR</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-bone text-ink text-xs font-semibold border border-line">Brand Identity &amp; Naming</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bone text-ink text-xs font-semibold border border-line">Campaign Poster</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bone text-ink text-xs font-semibold border border-line">Character Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bone text-ink text-xs font-semibold border border-line">Visual Twist</span>
+            </div>
+            <div class="pt-2 flex items-center justify-between text-xs font-mono text-muted">
+              <span>SELECTED ARCHIVE: 06 PROJECTS</span>
+              <a href="#works" class="text-ink font-bold underline underline-offset-4 hover:text-vermilion transition-colors">EXPLORE ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Running Editorial Ticker -->
+    <div class="border-t border-line bg-ink text-bone py-3 overflow-hidden select-none">
+      <div class="ticker-track font-mono text-xs tracking-widest uppercase">
+        <span class="mx-6">JOONGDDONG GRAPHIC &amp; BRAND ARCHIVE</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">COMPETITION WINNING CONCEPTS</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">VISUAL IDENTITY &amp; NAMING</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">EDITORIAL POSTER &amp; CHARACTER</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">JOONGDDONG GRAPHIC &amp; BRAND ARCHIVE</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">COMPETITION WINNING CONCEPTS</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">VISUAL IDENTITY &amp; NAMING</span>
+        <span class="text-vermilion mx-2">✦</span>
+        <span class="mx-6">EDITORIAL POSTER &amp; CHARACTER</span>
+        <span class="text-vermilion mx-2">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Works Archive Section -->
+  <section id="works" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <!-- Section Header & Category Filter -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-bold block mb-2">01 / SELECTED ARCHIVE</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink">Curated Works</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-ink text-bone border border-ink">
+          All (06)
+        </button>
+        <button data-filter="graphic" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-ink border border-line hover:border-ink">
+          Graphic &amp; Poster
+        </button>
+        <button data-filter="branding" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-ink border border-line hover:border-ink">
+          Branding &amp; Identity
+        </button>
+        <button data-filter="character" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-ink border border-line hover:border-ink">
+          Character &amp; Visual
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Editorial Bento / 2-Column Gallery Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+      <!-- Cards are rendered dynamically via JS for clean data binding with the Case Study Modal -->
+    </div>
+  </section>
+
+  <!-- About, Capabilities & Awards Section -->
+  <section id="about" class="border-t border-b border-line bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Designer Statement -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-bold block">02 / DESIGN PHILOSOPHY</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-ink">
+            복잡한 메시지를 <br />단 한 컷의 직관으로 바꿉니다.
+          </h2>
+          <p class="text-muted text-base leading-relaxed">
+            안녕하세요, 그래픽 &amp; 브랜드 디자이너 <strong class="text-ink">중똥(JOONGDDONG)</strong>입니다. 
+            좋은 그래픽은 설명하지 않아도 시선을 멈추게 하고, 단단한 브랜딩은 경험 이후에도 고유한 인상을 남긴다고 믿습니다.
+          </p>
+          <p class="text-muted text-base leading-relaxed">
+            공모전에서 검증된 기발한 발상 전환(Visual Twist)과 구조적인 브랜드 시스템 설계 역량을 바탕으로, 클라이언트의 비즈니스가 시장에서 가장 선명하게 기억되도록 돕습니다.
+          </p>
+
+          <!-- Core Capabilities Grid -->
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-bone border border-line">
+              <div class="font-mono text-xs text-vermilion font-bold mb-1">01</div>
+              <div class="font-bold text-sm text-ink">Brand Identity &amp; Naming</div>
+              <p class="text-xs text-muted mt-1">네이밍, 로고타입, 컬러/그래픽 시스템 구축</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bone border border-line">
+              <div class="font-mono text-xs text-vermilion font-bold mb-1">02</div>
+              <div class="font-bold text-sm text-ink">Poster &amp; Campaign</div>
+              <p class="text-xs text-muted mt-1">공익·문화 캠페인 키비주얼 및 포스터 시리즈</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bone border border-line">
+              <div class="font-mono text-xs text-vermilion font-bold mb-1">03</div>
+              <div class="font-bold text-sm text-ink">Character &amp; Mascot</div>
+              <p class="text-xs text-muted mt-1">브랜드 세계관을 담은 캐릭터 및 굿즈 응용</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bone border border-line">
+              <div class="font-mono text-xs text-vermilion font-bold mb-1">04</div>
+              <div class="font-bold text-sm text-ink">Visual Storytelling</div>
+              <p class="text-xs text-muted mt-1">숏폼 비주얼 디렉팅 및 직관적 인포그래픽</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards & Exhibition Archive List -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs uppercase tracking-widest text-muted font-bold">AWARDS &amp; ARCHIVE TIMELINE</span>
+              <span class="font-mono text-xs text-muted">* 실제 수상 내역으로 수정 가능</span>
+            </div>
+
+            <div class="divide-y divide-line border-t border-b border-line">
+              <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-bone/60 px-3 rounded-lg transition-colors">
+                <div class="flex items-center gap-4">
+                  <span class="font-mono text-xs font-bold text-vermilion">2025</span>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-ink">대한민국 디자인전람회 / 공익 캠페인 포스터 부문</h3>
+                    <p class="text-xs text-muted">시각적 반전(Visual Twist)을 활용한 안전 인식 개선 시리즈</p>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center font-mono text-xs font-semibold px-3 py-1 rounded-full bg-bone border border-line text-ink">Winner / Archive</span>
+              </div>
+
+              <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-bone/60 px-3 rounded-lg transition-colors">
+                <div class="flex items-center gap-4">
+                  <span class="font-mono text-xs font-bold text-vermilion">2025</span>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-ink">로컬 F&amp;B 브랜드 아이덴티티 리뉴얼 프로젝트</h3>
+                    <p class="text-xs text-muted">브랜드 네이밍, 심볼 마크, 패키지 및 사이니지 토탈 디렉팅</p>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center font-mono text-xs font-semibold px-3 py-1 rounded-full bg-bone border border-line text-ink">Client Work</span>
+              </div>
+
+              <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-bone/60 px-3 rounded-lg transition-colors">
+                <div class="flex items-center gap-4">
+                  <span class="font-mono text-xs font-bold text-ink">2024</span>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-ink">서울 캐릭터 &amp; 브랜드 마스코트 공모전</h3>
+                    <p class="text-xs text-muted">도시 문화를 위트 있게 재해석한 오리지널 캐릭터 IP 개발</p>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center font-mono text-xs font-semibold px-3 py-1 rounded-full bg-bone border border-line text-ink">Finalist</span>
+              </div>
+
+              <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-bone/60 px-3 rounded-lg transition-colors">
+                <div class="flex items-center gap-4">
+                  <span class="font-mono text-xs font-bold text-ink">2024</span>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-ink">모빌리티 케어 &amp; AI 수리 플랫폼 BI 구축</h3>
+                    <p class="text-xs text-muted">직관적인 상태 표시 그래픽 시스템 및 로고 아이덴티티</p>
+                  </div>
+                </div>
+                <span class="self-start sm:self-center font-mono text-xs font-semibold px-3 py-1 rounded-full bg-bone border border-line text-ink">Branding</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow Banner -->
+          <div class="mt-8 p-6 rounded-2xl bg-ink text-bone flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-vermilion uppercase tracking-wider block mb-1">COLLABORATION PROCESS</span>
+              <p class="text-sm sm:text-base font-medium">브리프 분석 → 컨셉 도출 → 시안 제안 → 가이드라인 납품</p>
+            </div>
+            <a href="#contact" class="shrink-0 px-4 py-2.5 rounded-full bg-bone text-ink hover:bg-vermilion hover:text-white text-xs font-bold transition-colors">
+              의뢰 절차 문의하기 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Contact & Project Inquiry Section -->
+  <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Left Column: Direct Contact & Copy Email -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-vermilion font-bold block">03 / START A PROJECT</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-tight">
+          Let’s build <br />something iconic.
+        </h2>
+        <p class="text-muted text-base leading-relaxed">
+          브랜드 아이덴티티(BI/CI), 캠페인 포스터, 캐릭터 개발 및 그래픽 협업 의뢰를 환영합니다. 
+          간단한 프로젝트 개요를 남겨주시면 영업일 기준 24시간 이내에 회신드립니다.
+        </p>
+
+        <!-- Copy Email Card -->
+        <div class="p-5 rounded-2xl bg-white border border-line space-y-3">
+          <div class="font-mono text-xs text-muted uppercase">Direct Business Email</div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="designerEmail" class="font-mono text-sm sm:text-base font-bold text-ink truncate">hello@joongddong.studio</span>
+            <button id="copyEmailBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bone hover:bg-ink hover:text-bone text-ink border border-line text-xs font-semibold transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyBtnText">Copy</span>
+            </button>
+          </div>
+          <p id="copyFeedback" class="hidden font-mono text-xs text-vermilion font-semibold">✓ 이메일 주소가 클립보드에 복사되었습니다.</p>
+        </div>
+
+        <!-- Social & Archive Channels -->
+        <div class="pt-2 space-y-2">
+          <div class="font-mono text-xs text-muted uppercase">Archive Channels</div>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#contact" class="px-4 py-2 rounded-full bg-white border border-line text-xs font-semibold text-ink hover:border-vermilion hover:text-vermilion transition-colors">Behance ↗</a>
+            <a href="#contact" class="px-4 py-2 rounded-full bg-white border border-line text-xs font-semibold text-ink hover:border-vermilion hover:text-vermilion transition-colors">Instagram ↗</a>
+            <a href="#contact" class="px-4 py-2 rounded-full bg-white border border-line text-xs font-semibold text-ink hover:border-vermilion hover:text-vermilion transition-colors">Notefolio ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Client Inquiry Form -->
+      <div class="lg:col-span-7">
+        <div class="bg-white border border-line rounded-3xl p-6 sm:p-10 shadow-2xs">
+          <form id="inquiryForm" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="clientName" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">Name / Company *</label>
+                <input type="text" id="clientName" required placeholder="홍길동 / 스튜디오 OO" class="w-full px-4 py-3 rounded-xl bg-bone border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors" />
+              </div>
+              <div>
+                <label for="clientEmail" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">Email Address *</label>
+                <input type="email" id="clientEmail" required placeholder="client@company.com" class="w-full px-4 py-3 rounded-xl bg-bone border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors" />
+              </div>
+            </div>
+
+            <!-- Project Scope Pills -->
+            <div>
+              <label class="block text-xs font-mono uppercase tracking-wider text-muted mb-2.5">Project Category (Select one or more)</label>
+              <div class="flex flex-wrap gap-2" id="scopeSelector">
+                <button type="button" class="scope-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-line bg-bone text-ink hover:border-ink transition-all" data-scope="Brand Identity">Brand Identity (BI/CI)</button>
+                <button type="button" class="scope-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-line bg-bone text-ink hover:border-ink transition-all" data-scope="Poster & Key Visual">Poster &amp; Key Visual</button>
+                <button type="button" class="scope-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-line bg-bone text-ink hover:border-ink transition-all" data-scope="Character Design">Character &amp; Mascot</button>
+                <button type="button" class="scope-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-line bg-bone text-ink hover:border-ink transition-all" data-scope="Package & Editorial">Package &amp; Editorial</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="budgetSelect" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">Estimated Budget</label>
+                <select id="budgetSelect" class="w-full px-4 py-3 rounded-xl bg-bone border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors">
+                  <option value="협의 후 결정">협의 후 결정 (To be discussed)</option>
+                  <option value="100만 원 ~ 300만 원">100만 원 ~ 300만 원</option>
+                  <option value="300만 원 ~ 500만 원">300만 원 ~ 500만 원</option>
+                  <option value="500만 원 이상">500만 원 이상</option>
+                </select>
+              </div>
+              <div>
+                <label for="timelineInput" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">Target Timeline</label>
+                <input type="text" id="timelineInput" placeholder="예: 2026년 1월 중순 완료 희망" class="w-full px-4 py-3 rounded-xl bg-bone border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectBrief" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">Project Brief &amp; Message *</label>
+              <textarea id="projectBrief" rows="4" required placeholder="프로젝트의 배경, 목표, 필요한 결과물(로고, 포스터, 캐릭터 등)에 대해 자유롭게 적어주세요." class="w-full px-4 py-3 rounded-xl bg-bone border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-ink hover:bg-vermilion text-bone font-bold text-sm sm:text-base transition-colors duration-300 flex items-center justify-center gap-2 shadow-sm">
+              <span>프로젝트 의뢰서 보내기</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Custom Inline Confirmation Box (No alert()) -->
+            <div id="formSuccessBox" class="hidden p-4 rounded-xl bg-bone border border-vermilion text-ink space-y-1">
+              <div class="flex items-center gap-2 font-bold text-sm text-vermilion">
+                <span>✓ 의뢰 메시지가 성공적으로 접수되었습니다!</span>
+              </div>
+              <p id="formSuccessDetail" class="text-xs text-muted leading-relaxed"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-line bg-bone py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+        <span class="font-bold text-ink">JOONGDDONG STUDIO</span>
+        <span>— GRAPHIC &amp; BRAND DESIGN</span>
+      </div>
+      <div>© 2026 JOONGDDONG. ALL RIGHTS RESERVED.</div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-bone border border-line rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-animate">
+      <!-- Modal Top Bar -->
+      <div class="sticky top-0 z-10 bg-bone/95 backdrop-blur-md px-6 sm:px-8 py-4 border-b border-line flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="modalYear" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-ink text-bone">2025</span>
+          <span id="modalCategory" class="font-mono text-xs uppercase tracking-wider text-muted">GRAPHIC &amp; POSTER</span>
+        </div>
+        <button id="closeModalBtn" aria-label="Close case study" class="p-2 rounded-full bg-white border border-line text-ink hover:bg-vermilion hover:text-white hover:border-vermilion transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-10 space-y-8">
+        <!-- Artwork Preview Banner -->
+        <div id="modalArtwork" class="w-full h-64 sm:h-80 rounded-2xl overflow-hidden border border-line flex items-center justify-center">
+          <!-- Injected SVG Artwork -->
+        </div>
+
+        <!-- Title & Recognition Badge -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-line pb-6">
+          <div>
+            <h3 id="modalTitle" class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">Project Title</h3>
+            <p id="modalSubtitle" class="text-sm sm:text-base text-muted mt-1.5">Subtitle description</p>
+          </div>
+          <span id="modalBadge" class="self-start shrink-0 font-mono text-xs font-bold px-3.5 py-1.5 rounded-full bg-vermilion/10 text-vermilion border border-vermilion/30">
+            COMPETITION ARCHIVE
+          </span>
+        </div>
+
+        <!-- Case Study Narrative Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="md:col-span-2 space-y-5">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-vermilion font-bold mb-2">01. Concept &amp; Brief</h4>
+              <p id="modalConcept" class="text-sm sm:text-base text-ink/90 leading-relaxed"></p>
+            </div>
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-vermilion font-bold mb-2">02. Visual Direction &amp; Twist</h4>
+              <p id="modalDirection" class="text-sm sm:text-base text-ink/90 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Metadata Sidebar -->
+          <div class="bg-white border border-line rounded-2xl p-5 space-y-5 h-fit">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-1.5">Deliverables</span>
+              <ul id="modalDeliverables" class="text-xs font-semibold text-ink space-y-1.5"></ul>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted block mb-2">Color System</span>
+              <div id="modalColors" class="flex items-center gap-2"></div>
+            </div>
+            <div class="pt-2 border-t border-line">
+              <a href="#contact" id="modalInquireLink" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-ink hover:bg-vermilion text-bone text-xs font-bold transition-colors">
+                유사 프로젝트 의뢰하기 →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Curated Project Data -->
+  <script>
+    // Curated 6 Graphic & Branding Portfolio Projects with bespoke inline SVG editorial artworks
+    const projectsData = [
+      {
+        id: 'visual-twist-safety',
+        title: 'LOOK TWICE: 일상 속 안전 시선 전환 캠페인',
+        subtitle: '시각적 착시와 반전(Visual Twist)을 활용한 공익 캠페인 포스터 시리즈',
+        category: 'graphic',
+        categoryLabel: 'Graphic & Poster',
+        year: '2025',
+        badge: 'Competition Winner',
+        concept: '단순한 경고 문구 대신, 보는 각도와 맥락에 따라 전혀 다른 의미로 읽히는 시각적 반전(Visual Twist)을 통해 스마트폰 보행 및 생활 안전의 경각심을 직관적으로 전달하고자 했습니다.',
+        direction: '강렬한 고대비 버밀리온 오렌지와 딥 차콜 타이포그래피를 결합하여 멀리서도 시선을 사로잡는 에디토리얼 포스터 3부작을 완성했습니다.',
+        deliverables: ['B1 Campaign Poster Series (3종)', 'Digital OOH Motion Graphic', 'Exhibition Artbook'],
+        colors: ['#141414', '#FF4D00', '#F8F7F4', '#FFD600'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#141414"/>
+            <circle cx="300" cy="200" r="145" fill="#FF4D00"/>
+            <path d="M155 200 C210 110, 390 110, 445 200 C390 290, 210 290, 155 200 Z" fill="#F8F7F4"/>
+            <circle cx="300" cy="200" r="52" fill="#141414"/>
+            <circle cx="316" cy="184" r="14" fill="#FF4D00"/>
+            <text x="36" y="54" fill="#F8F7F4" font-family="Space Mono, monospace" font-size="14" font-weight="700" letter-spacing="3">VISUAL TWIST SERIES 01</text>
+            <text x="36" y="368" fill="#FF4D00" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">LOOK TWICE / SAFE WALK</text>
+            <rect x="470" y="36" width="94" height="26" rx="13" stroke="#F8F7F4" stroke-width="1.5" fill="none"/>
+            <text x="517" y="53" text-anchor="middle" fill="#F8F7F4" font-family="Space Mono, monospace" font-size="11">POSTER</text>
+          </svg>
+        `
+      },
+      {
+        id: 'local-fnb-identity',
+        title: 'ONDO ROASTERS: 로컬 스페셜티 커피 브랜딩',
+        subtitle: '원두의 배전 온도를 그래픽 그리드로 시각화한 브랜드 아이덴티티(BI)',
+        category: 'branding',
+        categoryLabel: 'Branding & Identity',
+        year: '2025',
+        badge: 'Brand Identity',
+        concept: '로스팅의 핵심 변수인 "온도(ONDO)"와 시간의 흐름을 직관적인 기하학 심볼과 모듈형 패키지 라벨 시스템으로 풀어낸 로컬 로스터리 브랜드 프로젝트입니다.',
+        direction: '따뜻한 크림 톤의 용지 질감 위에 정밀한 온도계 눈금 모티프와 볼드한 산세리프 로고타입을 배치하여 전문성과 친근함을 동시에 구축했습니다.',
+        deliverables: ['Brand Naming & Concept', 'Logo & Symbol System', 'Coffee Bean Package & Cup Sleeve', 'Brand Guideline Book'],
+        colors: ['#F4EFE6', '#1E3A8A', '#FF4D00', '#18181B'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#EFECE4"/>
+            <rect x="44" y="44" width="512" height="312" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+            <circle cx="205" cy="200" r="84" fill="#1D4ED8"/>
+            <circle cx="205" cy="200" r="36" fill="#EFECE4"/>
+            <rect x="325" y="116" width="180" height="168" rx="12" fill="#141414"/>
+            <text x="415" y="185" text-anchor="middle" fill="#F8F7F4" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" letter-spacing="1">ONDO</text>
+            <text x="415" y="215" text-anchor="middle" fill="#FF4D00" font-family="Space Mono, monospace" font-size="13" font-weight="700">204.5°C ROAST</text>
+            <line x1="350" y1="242" x2="480" y2="242" stroke="#F8F7F4" stroke-width="2" stroke-dasharray="6 6"/>
+          </svg>
+        `
+      },
+      {
+        id: 'ddong-mascot-ip',
+        title: 'DDONG-I & FRIENDS: 오리지널 캐릭터 IP 및 아트워크',
+        subtitle: '위트 있는 표정과 유연한 모듈 형태로 확장되는 브랜드 마스코트 시스템',
+        category: 'character',
+        categoryLabel: 'Character & Visual',
+        year: '2024',
+        badge: 'Original IP',
+        concept: '디자이너 활동명 "중똥(JOONGDDONG)"의 유쾌한 감성을 담아, 어떤 매체와 굿즈에도 자유롭게 변주되는 모듈형 캐릭터 아트워크를 기획했습니다.',
+        direction: '굵고 경쾌한 아웃라인과 원색의 조화로 스티커, 에코백, 디지털 이모티콘까지 일관된 브랜드 위트를 전달합니다.',
+        deliverables: ['Main Character Turnaround', '24 Emotion Sticker Pack', 'Exhibition Merch & Apparel'],
+        colors: ['#FFD600', '#141414', '#FF4D00', '#FFFFFF'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#FFD600"/>
+            <g stroke="#141414" stroke-width="4">
+              <path d="M210 290 C210 210, 390 210, 390 290 Z" fill="#FFFFFF"/>
+              <circle cx="300" cy="185" r="78" fill="#FF4D00"/>
+              <circle cx="300" cy="110" r="32" fill="#FFFFFF"/>
+              <circle cx="276" cy="180" r="11" fill="#141414"/>
+              <circle cx="324" cy="180" r="11" fill="#141414"/>
+              <circle cx="279" cy="177" r="3.5" fill="#FFFFFF" stroke="none"/>
+              <circle cx="327" cy="177" r="3.5" fill="#FFFFFF" stroke="none"/>
+              <path d="M284 210 Q300 228 316 210" fill="none" stroke-linecap="round"/>
+            </g>
+            <text x="40" y="55" fill="#141414" font-family="Space Mono, monospace" font-size="14" font-weight="700">CHARACTER ARCHIVE // 03</text>
+            <text x="560" y="365" text-anchor="end" fill="#141414" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">JOONGDDONG MASCOT</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ai-mobility-repair',
+        title: 'FIXLAB AI: 스마트 모빌리티 진단 & 케어 BI',
+        subtitle: '신뢰감 있는 테크 감성과 직관적인 상태 표시 그래픽을 결합한 브랜드 시스템',
+        category: 'branding',
+        categoryLabel: 'Branding & Identity',
+        year: '2024',
+        badge: 'Identity System',
+        concept: '복잡한 차량·모빌리티 진단 데이터를 일반 사용자도 한눈에 이해할 수 있도록 "스캔과 복원"을 상징하는 기하학적 심볼과 컬러 코딩 체계를 설계했습니다.',
+        direction: '딥 네이비와 일렉트릭 민트, 경고 시그널 오렌지를 결합하여 서비스 앱 UI부터 오프라인 스테이션 사이니지까지 확장 가능한 시스템을 구축했습니다.',
+        deliverables: ['Logo & App Icon', 'Diagnostic Iconography (32종)', 'Station Signage System'],
+        colors: ['#0F172A', '#10B981', '#FF4D00', '#F1F5F9'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#0F172A"/>
+            <g stroke="#1E293B" stroke-width="1">
+              <line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="300" x2="600" y2="300"/>
+              <line x1="150" y1="0" x2="150" y2="400"/><line x1="300" y1="0" x2="300" y2="400"/><line x1="450" y1="0" x2="450" y2="400"/>
+            </g>
+            <rect x="175" y="110" width="250" height="180" rx="28" fill="none" stroke="#10B981" stroke-width="4"/>
+            <path d="M235 200 L280 242 L370 155" fill="none" stroke="#FF4D00" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="300" y="345" text-anchor="middle" fill="#F1F5F9" font-family="Space Mono, monospace" font-size="16" font-weight="700" letter-spacing="4">FIXLAB // DIAGNOSTIC BI</text>
+          </svg>
+        `
+      },
+      {
+        id: 'sound-festival-poster',
+        title: 'SEOUL NOISE WAVE: 인디 사운드 페스티벌 그래픽',
+        subtitle: '음파의 진동과 도시의 리듬을 타이포그래피로 해체한 포스터 프로젝트',
+        category: 'graphic',
+        categoryLabel: 'Graphic & Poster',
+        year: '2024',
+        badge: 'Editorial Poster',
+        concept: '서울의 밤을 채우는 실험적 사운드 아티스트들의 페스티벌을 위해, 소리의 파동이 지면을 가로지르며 텍스트를 왜곡시키는 역동적인 타이포그래피 포스터를 디자인했습니다.',
+        direction: '모노크롬 그리드 위에 고채도 코발트 블루와 실버 메탈릭 톤을 대비시켜 청각적 에너지를 시각적 리듬으로 치환했습니다.',
+        deliverables: ['Main Key Visual Poster', 'Artist Lineup Timetable', 'Wristband & Stage Banner'],
+        colors: ['#F8F7F4', '#141414', '#2563EB', '#94A3B8'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#F8F7F4"/>
+            <rect x="30" y="30" width="540" height="340" fill="none" stroke="#141414" stroke-width="2"/>
+            <path d="M30 140 Q165 60 300 140 T570 140" fill="none" stroke="#2563EB" stroke-width="18"/>
+            <path d="M30 200 Q165 120 300 200 T570 200" fill="none" stroke="#141414" stroke-width="18"/>
+            <path d="M30 260 Q165 180 300 260 T570 260" fill="none" stroke="#FF4D00" stroke-width="18"/>
+            <text x="52" y="82" fill="#141414" font-family="Plus Jakarta Sans, sans-serif" font-size="32" font-weight="800">NOISE WAVE ’24</text>
+            <text x="548" y="346" text-anchor="end" fill="#141414" font-family="Space Mono, monospace" font-size="13" font-weight="700">SEOUL SOUND ARCHIVE</text>
+          </svg>
+        `
+      },
+      {
+        id: 'shortform-visual-system',
+        title: 'FRAME & BEAT: 숏폼 비주얼 스토리텔링 디렉팅',
+        subtitle: '초반 3초 시선 고정(Hook)을 위한 모션 그래픽 & 타이포 키트',
+        category: 'character',
+        categoryLabel: 'Character & Visual',
+        year: '2025',
+        badge: 'Visual Direction',
+        concept: '빠르게 스크롤되는 모바일 환경에서 브랜드 메시지를 즉각 각인시키기 위해, 리듬감 있는 컷 전환과 키네틱 타이포그래피 템플릿 시스템을 설계했습니다.',
+        direction: '강렬한 프레임 분할과 직관적인 아이콘 애니메이션을 통해 짧은 호흡 안에서도 기승전결이 살아있는 비주얼 내러티브를 구현했습니다.',
+        deliverables: ['9:16 Visual Storyboard', 'Kinetic Typography Kit', 'Thumbnail Graphic System'],
+        colors: ['#141414', '#FF4D00', '#FFD600', '#F8F7F4'],
+        svgArtwork: `
+          <svg viewBox="0 0 600 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="400" fill="#18181B"/>
+            <rect x="85" y="45" width="125" height="310" rx="18" fill="#FF4D00"/>
+            <rect x="237" y="45" width="125" height="310" rx="18" fill="#F8F7F4"/>
+            <rect x="389" y="45" width="125" height="310" rx="18" fill="#2563EB"/>
+            <polygon points="135,175 135,225 175,200" fill="#141414"/>
+            <circle cx="300" cy="200" r="28" fill="#FF4D00"/>
+            <rect x="430" y="178" width="44" height="44" rx="8" fill="#FFD600"/>
+            <text x="147" y="80" text-anchor="middle" fill="#141414" font-family="Space Mono, monospace" font-size="11" font-weight="700">01 HOOK</text>
+            <text x="300" y="80" text-anchor="middle" fill="#141414" font-family="Space Mono, monospace" font-size="11" font-weight="700">02 TWIST</text>
+            <text x="451" y="80" text-anchor="middle" fill="#F8F7F4" font-family="Space Mono, monospace" font-size="11" font-weight="700">03 IMPACT</text>
+          </svg>
+        `
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map((project, index) => `
+        <article 
+          data-id="${project.id}"
+          class="work-card group cursor-pointer bg-white border border-line rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-ink hover:shadow-lg"
+        >
+          <div>
+            <!-- Artwork Frame -->
+            <div class="relative aspect-[16/10] bg-bone overflow-hidden border-b border-line">
+              <div class="artwork-wrapper w-full h-full">
+                ${project.svgArtwork}
+              </div>
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-bone/95 backdrop-blur-xs border border-line font-mono text-[11px] font-bold text-ink">
+                  0${index + 1}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-ink/90 text-bone font-mono text-[11px] font-medium">
+                  ${project.badge}
+                </span>
+              </div>
+            </div>
+
+            <!-- Text Info -->
+            <div class="p-6 sm:p-8 space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-muted">
+                <span class="uppercase tracking-wider text-vermilion font-bold">${project.categoryLabel}</span>
+                <span>${project.year}</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight group-hover:text-vermilion transition-colors">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed line-clamp-2">
+                ${project.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer Trigger -->
+          <div class="px-6 sm:px-8 pb-6 sm:pb-7 pt-2 flex items-center justify-between border-t border-line/60">
+            <span class="font-mono text-xs font-semibold text-ink group-hover:translate-x-1 transition-transform inline-flex items-center gap-1.5">
+              View Case Study <span>→</span>
+            </span>
+            <div class="flex items-center -space-x-1.5">
+              ${project.colors.map(c => `<span class="w-4 h-4 rounded-full border border-white shadow-2xs" style="background-color:${c}"></span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click listeners to open modal
+      document.querySelectorAll('.work-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const project = projectsData.find(p => p.id === card.dataset.id);
+          if (project) openCaseModal(project);
+        });
+      });
+    }
+
+    // Category Filter Interaction
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-ink', 'text-bone', 'border-ink');
+          b.classList.add('bg-white', 'text-ink', 'border-line');
+        });
+        btn.classList.remove('bg-white', 'text-ink', 'border-line');
+        btn.classList.add('bg-ink', 'text-bone', 'border-ink');
+
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Case Study Modal Logic
+    const caseModal = document.getElementById('caseModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openCaseModal(project) {
+      document.getElementById('modalYear').textContent = project.year;
+      document.getElementById('modalCategory').textContent = project.categoryLabel;
+      document.getElementById('modalArtwork').innerHTML = project.svgArtwork;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalSubtitle').textContent = project.subtitle;
+      document.getElementById('modalBadge').textContent = project.badge;
+      document.getElementById('modalConcept').textContent = project.concept;
+      document.getElementById('modalDirection').textContent = project.direction;
+
+      document.getElementById('modalDeliverables').innerHTML = project.deliverables
+        .map(item => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span><span>${item}</span></li>`)
+        .join('');
+
+      document.getElementById('modalColors').innerHTML = project.colors
+        .map(hex => `
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-7 h-7 rounded-lg border border-line shadow-2xs" style="background-color:${hex}"></span>
+            <span class="font-mono text-[9px] text-muted">${hex}</span>
+          </div>
+        `).join('');
+
+      caseModal.classList.remove('hidden');
+      caseModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal() {
+      caseModal.classList.add('hidden');
+      caseModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+    document.getElementById('modalInquireLink').addEventListener('click', () => {
+      closeCaseModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) {
+        closeCaseModal();
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy Email to Clipboard (using execCommand fallback for iframe safety)
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const designerEmail = document.getElementById('designerEmail');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = designerEmail.textContent.trim();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyBtnText.textContent = 'Copied!';
+        copyFeedback.classList.remove('hidden');
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy';
+          copyFeedback.classList.add('hidden');
+        }, 2800);
+      } catch (err) {
+        copyBtnText.textContent = 'Select';
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Interactive Scope Pills in Inquiry Form
+    const selectedScopes = new Set();
+    document.querySelectorAll('.scope-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const scope = pill.dataset.scope;
+        if (selectedScopes.has(scope)) {
+          selectedScopes.delete(scope);
+          pill.classList.remove('bg-ink', 'text-bone', 'border-ink');
+          pill.classList.add('bg-bone', 'text-ink', 'border-line');
+        } else {
+          selectedScopes.add(scope);
+          pill.classList.remove('bg-bone', 'text-ink', 'border-line');
+          pill.classList.add('bg-ink', 'text-bone', 'border-ink');
+        }
+      });
+    });
+
+    // Client Project Inquiry Form Submission
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formSuccessBox = document.getElementById('formSuccessBox');
+    const formSuccessDetail = document.getElementById('formSuccessDetail');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const budget = document.getElementById('budgetSelect').value;
+      const scopesText = selectedScopes.size > 0 ? Array.from(selectedScopes).join(', ') : '일반 그래픽/브랜딩 문의';
+
+      formSuccessDetail.textContent = `${name}님(${email})의 [${scopesText} / 예산: ${budget}] 문의 내용이 정리되었습니다. 빠른 시일 내에 연락드리겠습니다.`;
+      formSuccessBox.classList.remove('hidden');
+      inquiryForm.reset();
+
+      // Reset pills
+      selectedScopes.clear();
+      document.querySelectorAll('.scope-pill').forEach(pill => {
+        pill.classList.remove('bg-ink', 'text-bone', 'border-ink');
+        pill.classList.add('bg-bone', 'text-ink', 'border-line');
+      });
+    });
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
